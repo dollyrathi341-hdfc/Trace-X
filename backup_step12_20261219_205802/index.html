@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRACE-X | Digital Investigation Intelligence</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+            <h2>TRACE-X</h2>
+            <small>FORENSIC INTELLIGENCE</small>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <button type="button" class="nav-item active" data-target="overview">◈ &nbsp; Investigation Overview</button>
+    <button type="button" class="nav-item" data-target="eventTimeline">◷ &nbsp; Event Timeline</button>
+    <button type="button" class="nav-item" data-target="evidenceRecords">▤ &nbsp; Evidence Records</button>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        SYSTEM READY
+        <p>TRACE-X v1.0.0</p>
+    </div>
+</div>
+
+<main>
+    <header id="overview">
+        <div>
+            <div class="eyebrow">DIGITAL FORENSICS / WORKSPACE</div>
+            <h1>Investigation Overview</h1>
+            <p class="subtitle">Reconstruct scattered digital events into one chronological story.</p>
+        </div>
+        <div class="header-right">
+            <span class="live-dot"></span> LOCAL SYSTEM
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <div class="eyebrow">INVESTIGATION INTELLIGENCE</div>
+            <h2>Every event leaves a trace.</h2>
+            <p>Import digital logs. Normalize timestamps. Reconstruct the sequence of events.</p>
+        </div>
+        <div class="welcome-symbol">⌁</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>TOTAL RECORDS</span>
+            <h2 id="totalCount">0</h2>
+            <small>Records processed</small>
+        </div>
+        <div class="stat-card">
+            <span>VALID TIMESTAMPS</span>
+            <h2 id="validCount">0</h2>
+            <small>Successfully normalized</small>
+        </div>
+        <div class="stat-card">
+            <span>INVALID RECORDS</span>
+            <h2 id="invalidCount">0</h2>
+            <small>Require attention</small>
+        </div>
+        <div class="stat-card">
+            <span>SOURCE FILES</span>
+            <h2 id="fileCount">0</h2>
+            <small>Imported in this session</small>
+        </div>
+    </section>
+
+    <section class="panel upload-panel">
+        <div class="panel-heading">
+            <div>
+                <div class="eyebrow">STEP 01</div>
+                <h3>Import Investigation Logs</h3>
+                <p>Upload mock CSV or JSON records to begin reconstruction.</p>
+            </div>
+            <span class="format-tag">CSV / JSON</span>
+        </div>
+
+        <div class="drop-area" id="dropArea">
+            <div class="upload-icon">↑</div>
+            <h3>Drop your log files here</h3>
+            <p>or select files from your computer</p>
+            <input type="file" id="fileInput" accept=".csv,.json" multiple hidden>
+            <button class="secondary-btn" id="browseBtn">Browse Files</button>
+            <div id="fileNames">No files selected</div>
+        </div>
+
+        <div class="upload-footer">
+            <span>Maximum upload size: 10 MB</span>
+            <button class="primary-btn" id="uploadBtn">Process Investigation →</button>
+        </div>
+        <div id="message"></div>
+    </section>
+
+    <section class="panel" id="eventTimeline"
+        <div class="panel-heading">
+            <div>
+                <div class="eyebrow">STEP 02</div>
+                <h3>Reconstructed Event Timeline</h3>
+                <p>Events arranged in chronological order using normalized UTC timestamps.</p>
+            </div>
+            <button class="secondary-btn" id="exportBtn">Export CSV ↓</button>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Search events, entities or source files...">
+            <select id="filterSelect">
+                <option value="all">All events</option>
+                <option value="unknown">Unknown entity</option>
+            </select>
+        </div>
+
+        <div class="timeline" id="timeline">
+            <div class="empty-state">
+                <div class="empty-icon">◷</div>
+                <h3>No investigation data yet</h3>
+                <p>Upload CSV or JSON logs to generate your timeline.</p>
+            </div>
+        </div>
+    </section>
+    <section class="panel" id="intelligencePanel">
+        <div class="panel-heading">
+            <div>
+                <div class="eyebrow">STEP 03</div>
+                <h3>Investigation Intelligence</h3>
+                <p>Related events and suspicious activity findings.</p>
+            </div>
+        </div>
+        <h4>Cross-Source Event Correlations</h4>
+        <div id="correlationResults" class="empty-small">Upload logs to begin.</div>
+        <div class="divider"></div>
+        <h4>Anomaly Detection Findings</h4>
+        <div id="anomalyResults" class="empty-small">No analysis performed yet.</div>
+    </section>
+
+<section class="panel" id="evidenceRecords">
+        <div class="panel-heading">
+            <div>
+                <div class="eyebrow">STEP 04</div>
+                <h3>Evidence Records</h3>
+                <p>Inspect original digital records with source and row references.</p>
+            </div>
+            <span class="format-tag">EVIDENCE VAULT</span>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="evidenceSearch"
+                   placeholder="Search user, IP, event or source...">
+        </div>
+
+        <div id="evidenceResults" class="empty-small">
+            Upload investigation logs to view evidence records.
+        </div>
+    </section>
+
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <div class="eyebrow">STEP 05</div>
+                <h3>Records Requiring Attention</h3>
+                <p>Records that could not be placed on the timeline.</p>
+            </div>
+        </div>
+        <div id="invalidRecords" class="empty-small">No invalid records detected.</div>
+    </section>
+
+    <footer>TRACE-X © 2026 | DIGITAL INVESTIGATION TIMELINE INTELLIGENCE</footer>
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
+
+
+
+

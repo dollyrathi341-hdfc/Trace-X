@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRACE-X | Digital Investigation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">T<span>.</span></div>
+            <div class="brand-copy">
+                <h2>TRACE-X</h2>
+                <small>FORENSIC SYSTEMS</small>
+            </div>
+        </div>
+
+        <div class="sidebar-caption">INVESTIGATION</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-target="overview">
+                <span class="nav-icon">01</span>
+                Overview
+            </button>
+            <button class="nav-item" data-target="eventTimeline">
+                <span class="nav-icon">02</span>
+                Event timeline
+            </button>
+            <button class="nav-item" data-target="intelligencePanel">
+                <span class="nav-icon">03</span>
+                Intelligence
+            </button>
+            <button class="nav-item" data-target="evidenceRecords">
+                <span class="nav-icon">04</span>
+                Evidence vault
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-indicator">
+                <span class="status-dot"></span>
+                SYSTEM OPERATIONAL
+            </div>
+            <p>TRACE-X / VERSION 1.0.0</p>
+            <p>LOCAL INVESTIGATION ENVIRONMENT</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar" id="overview">
+            <div>
+                <div class="breadcrumb">WORKSPACE <span>/</span> DIGITAL FORENSICS</div>
+                <h1>Investigation <span>Workspace.</span></h1>
+                <p class="page-description">
+                    Reconstruct digital activity. Connect scattered evidence.
+                    Discover what happened.
+                </p>
+            </div>
+
+            <div class="topbar-status">
+                <span class="live-dot"></span>
+                LOCAL ENVIRONMENT
+                <div class="topbar-version">V1.0</div>
+            </div>
+        </header>
+
+        <section class="case-banner">
+            <div class="case-content">
+                <div class="section-kicker">FORENSIC ANALYSIS PLATFORM</div>
+                <h2>Every trace tells<br>a <span>story.</span></h2>
+                <p>
+                    Transform disconnected digital records into a structured,
+                    chronological investigation.
+                </p>
+            </div>
+            <div class="case-side">
+                <div class="case-number">TX / 001</div>
+                <div class="case-decoration">TRACE<br>THE<br>UNKNOWN<span>_</span></div>
+                <div class="case-footnote">DIGITAL EVIDENCE INTELLIGENCE</div>
+            </div>
+        </section>
+
+        <section class="metrics-section">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">LIVE ANALYSIS</div>
+                    <h3>Investigation metrics</h3>
+                </div>
+                <span class="section-note">UPDATED AFTER PROCESSING</span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card stat-primary">
+                    <div class="stat-top">
+                        <span>TOTAL RECORDS</span>
+                        <span class="stat-symbol">01</span>
+                    </div>
+                    <h2 id="totalCount">0</h2>
+                    <small>Records received for analysis</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>VALID TIMESTAMPS</span>
+                        <span class="stat-symbol">02</span>
+                    </div>
+                    <h2 id="validCount">0</h2>
+                    <small>Successfully normalized</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>INVALID RECORDS</span>
+                        <span class="stat-symbol">03</span>
+                    </div>
+                    <h2 id="invalidCount">0</h2>
+                    <small>Require manual attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>SOURCE FILES</span>
+                        <span class="stat-symbol">04</span>
+                    </div>
+                    <h2 id="fileCount">0</h2>
+                    <small>Imported this session</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace-grid">
+
+            <section class="panel upload-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="section-kicker">01 / DATA INGESTION</div>
+                        <h3>Import your evidence.</h3>
+                        <p>Start by adding digital investigation records.</p>
+                    </div>
+                    <span class="format-tag">CSV / JSON</span>
+                </div>
+
+                <div class="drop-area" id="dropArea">
+                    <div class="upload-symbol">↥</div>
+                    <h3>Drop files to begin</h3>
+                    <p>Drag and drop your investigation logs here</p>
+                    <input type="file" id="fileInput" accept=".csv,.json" multiple hidden>
+                    <button class="secondary-btn" id="browseBtn" type="button">
+                        Browse local files →
+                    </button>
+                    <div id="fileNames">No files selected</div>
+                </div>
+
+                <div class="upload-footer">
+                    <span>Maximum file size: 10 MB</span>
+                    <button class="primary-btn" id="uploadBtn" type="button">
+                        Process investigation ↗
+                    </button>
+                </div>
+                <div id="message"></div>
+            </section>
+
+            <aside class="workflow-panel">
+                <div class="section-kicker">ANALYSIS PIPELINE</div>
+                <h3>From raw data<br>to intelligence.</h3>
+
+                <div class="pipeline">
+                    <div class="pipeline-step">
+                        <span>01</span>
+                        <div>
+                            <strong>Data ingestion</strong>
+                            <small>Import CSV and JSON records</small>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <span>02</span>
+                        <div>
+                            <strong>Normalization</strong>
+                            <small>Standardize event timestamps</small>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <span>03</span>
+                        <div>
+                            <strong>Correlation</strong>
+                            <small>Connect related entities</small>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <span>04</span>
+                        <div>
+                            <strong>Investigation</strong>
+                            <small>Review findings and evidence</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pipeline-footer">
+                    <span class="status-dot"></span>
+                    READY FOR INPUT
+                </div>
+            </aside>
+
+        </section>
+
+        <section class="panel timeline-panel" id="eventTimeline">
+            <div class="panel-heading">
+                <div>
+                    <div class="section-kicker">02 / EVENT RECONSTRUCTION</div>
+                    <h3>Chronological timeline.</h3>
+                    <p>Follow the sequence of events across all imported sources.</p>
+                </div>
+                <div class="report-actions">
+                    <button class="secondary-btn" id="exportBtn" type="button">
+                        Export CSV ↓
+                    </button>
+                    <button class="primary-btn" id="exportPdfBtn" type="button">
+                        Generate report ↗
+                    </button>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="searchInput"
+                    placeholder="Search events, entities or source files...">
+                <select id="filterSelect">
+                    <option value="all">All events</option>
+                    <option value="unknown">Unknown entity</option>
+                </select>
+            </div>
+
+            <div class="timeline" id="timeline">
+                <div class="empty-state">
+                    <span class="empty-icon">◷</span>
+                    <h3>Awaiting investigation data</h3>
+                    <p>Imported events will appear here in chronological order.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel intelligence-panel" id="intelligencePanel">
+            <div class="panel-heading">
+                <div>
+                    <div class="section-kicker">03 / PATTERN ANALYSIS</div>
+                    <h3>Investigation intelligence.</h3>
+                    <p>Explore connections and suspicious activity indicators.</p>
+                </div>
+                <span class="format-tag">RULE-BASED ANALYSIS</span>
+            </div>
+
+            <div class="intelligence-grid">
+                <div class="intelligence-column">
+                    <div class="subsection-heading">
+                        <span>01</span>
+                        <h4>Cross-source correlations</h4>
+                    </div>
+                    <p class="column-description">
+                        Related users, IP addresses and repeated entities.
+                    </p>
+                    <div id="correlationResults" class="empty-small">
+                        Upload logs to discover related entities.
+                    </div>
+                </div>
+
+                <div class="intelligence-column anomaly-column">
+                    <div class="subsection-heading">
+                        <span>02</span>
+                        <h4>Anomaly detection findings</h4>
+                    </div>
+                    <p class="column-description">
+                        Rule-based flags that may require investigator review.
+                    </p>
+                    <div id="anomalyResults" class="empty-small">
+                        No analysis performed yet.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel evidence-panel" id="evidenceRecords">
+            <div class="panel-heading">
+                <div>
+                    <div class="section-kicker">04 / ORIGINAL RECORDS</div>
+                    <h3>Evidence vault.</h3>
+                    <p>Inspect source records and their original references.</p>
+                </div>
+                <span class="format-tag">SOURCE RECORDS</span>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="evidenceSearch"
+                    placeholder="Search user, IP, event or source...">
+            </div>
+
+            <div id="evidenceResults" class="empty-small">
+                Original evidence records will appear here after upload.
+            </div>
+        </section>
+
+        <section class="panel invalid-panel">
+            <div class="panel-heading">
+                <div>
+                    <div class="section-kicker">05 / DATA QUALITY</div>
+                    <h3>Records requiring attention.</h3>
+                    <p>Records that could not be placed on the reconstructed timeline.</p>
+                </div>
+            </div>
+            <div id="invalidRecords" class="empty-small">
+                No invalid records detected.
+            </div>
+        </section>
+
+        <footer>
+            <span>TRACE-X</span>
+            DIGITAL FORENSIC INTELLIGENCE
+            <span>© 2026 / ALL SYSTEMS LOCAL</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/script.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+﻿[
+  {
+    "timestamp": "2026-12-18T09:16:00Z",
+    "event": "Network connection established",
+    "user": "alex",
+    "ip": "192.168.1.10"
+  },
+  {
+    "timestamp": "2026-12-18T09:21:00Z",
+    "event": "Password reset request",
+    "user": "jordan",
+    "ip": "192.168.1.15"
+  },
+  {
+    "timestamp": "2026-12-18T09:29:00Z",
+    "event": "Session terminated",
+    "user": "alex",
+    "ip": "192.168.1.10"
+  }
+]
