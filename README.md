@@ -12,6 +12,12 @@ and original row references.
 3. Start the app: python app.py
 4. Open http://127.0.0.1:5000
 
+## 🌐 Live Demo
+
+Experience TRACE-X live:
+**Deployment Link:** https://trace-x-bmmf.onrender.com
+Explore the digital forensic investigation platform directly through the deployed application.
+
 ## Sample data
 Use the fictional files inside sample_data/.
 
